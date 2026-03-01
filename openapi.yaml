@@ -1,0 +1,202 @@
+openapi: 3.0.0
+info:
+  title: OceanSphere AI API
+  version: 0.1.0
+  description: API for the OceanSphere digital twin, causal engine, MBSI risk scorer and RAG explanations.
+servers:
+  - url: http://127.0.0.1:8000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /simulate:
+    post:
+      summary: Run the digital twin simulation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationRequest'
+      responses:
+        '200':
+          description: Simulation result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationResponse'
+  /causal:
+    post:
+      summary: Run causal analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CausalRequest'
+      responses:
+        '200':
+          description: Causal analysis result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CausalResponse'
+  /risk:
+    post:
+      summary: Compute MBSI (Marine Biodiversity Stability Index) and risk
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RiskRequest'
+      responses:
+        '200':
+          description: Risk scoring result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RiskResponse'
+  /explain:
+    post:
+      summary: RAG-based explanation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExplainRequest'
+      responses:
+        '200':
+          description: Explanation result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExplainResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+          example: OceanSphere AI
+    SimulationRequest:
+      type: object
+      properties:
+        temperature:
+          type: number
+          example: 22.5
+        fishing_pressure:
+          type: number
+          example: 6
+        pollution:
+          type: number
+          example: 2
+      required: [temperature, fishing_pressure, pollution]
+    SimulationResponse:
+      type: object
+      properties:
+        temperature:
+          type: number
+        fishing_pressure:
+          type: number
+        pollution:
+          type: number
+        plankton_biomass:
+          type: number
+        fish_population:
+          type: number
+      example:
+        temperature: 22.5
+        fishing_pressure: 6
+        pollution: 2
+        plankton_biomass: 74.0
+        fish_population: 56.8
+    CausalRequest:
+      type: object
+      properties:
+        temperature:
+          type: number
+        fishing_pressure:
+          type: number
+        pollution:
+          type: number
+      required: [temperature, fishing_pressure, pollution]
+    CausalResponse:
+      type: object
+      properties:
+        causal_chains:
+          type: array
+          items:
+            type: string
+        summary:
+          type: string
+      example:
+        causal_chains:
+          - "Temperature increase → Plankton decrease → Fish population decline"
+        summary: "Temperature increase → Plankton decrease → Fish population decline"
+    RiskRequest:
+      type: object
+      properties:
+        temperature:
+          type: number
+        fishing_pressure:
+          type: number
+        pollution:
+          type: number
+        species_diversity:
+          type: number
+      required: [temperature, fishing_pressure, pollution, species_diversity]
+    RiskResponse:
+      type: object
+      properties:
+        mbsi:
+          type: number
+        risk_level:
+          type: string
+        breakdown:
+          type: object
+          properties:
+            baseline:
+              type: number
+            temperature_impact:
+              type: number
+            fishing_impact:
+              type: number
+            pollution_impact:
+              type: number
+            diversity_bonus:
+              type: number
+      example:
+        mbsi: 89.0
+        risk_level: Low
+        breakdown:
+          baseline: 100
+          temperature_impact: 4
+          fishing_impact: 18
+          pollution_impact: 10
+          diversity_bonus: 27
+    ExplainRequest:
+      type: object
+      properties:
+        question:
+          type: string
+      required: [question]
+    ExplainResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+      example:
+        answer: "Based on marine research: Biodiversity decline is primarily driven by overfishing and pollution."

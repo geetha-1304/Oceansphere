@@ -1,0 +1,23 @@
+### Authentication / Login (Prototype)
+
+This prototype uses an in-memory, demo authentication flow implemented in `frontend.py` for quick local testing.
+
+- **Demo credentials:** `admin` / `admin`
+- **Where to change:** Edit the `USERS` dict near the top of `frontend.py` to add or change credentials.
+- **How it works:** The Streamlit app shows a sign-in form. On successful sign-in the app sets `st.session_state.logged_in = True` and reveals the dashboard.
+
+Commands to run the app locally:
+
+```bash
+streamlit run frontend.py --server.port 8501 --server.address 127.0.0.1
+```
+
+Security notes (important):
+
+- This in-memory auth is only for local demos. Do **not** use it in production.
+- For production, implement secure authentication (password hashing, OAuth or JWT, HTTPS), and store users in a proper database.
+- Consider using `python-dotenv` or a secrets manager to keep credentials out of source control.
+
+Example: replace the demo store in `frontend.py` with a real auth flow or connect to an identity provider.
+
+---
